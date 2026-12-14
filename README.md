@@ -44,7 +44,10 @@ npm test        # Runs all 14 deterministic unit, manifest & HTTP/Rovo simulator
 npm run preview # Launches labeled local walkthrough & Rovo/MCP simulator on http://127.0.0.1:4173
 ```
 
-To deploy directly onto your own Atlassian Cloud Developer Sandbox (Jira + Confluence), see [`docs/SANDBOX_DEPLOY_RUNBOOK.md`](docs/SANDBOX_DEPLOY_RUNBOOK.md).
+To install **LineGuard 8D Release Gate (`production v2.0.0`, Runs on Atlassian)** directly onto an Atlassian Cloud Jira site, use the official Forge distribution link:
+- **[Install on Atlassian Cloud (Official Forge Sharing Link)](https://developer.atlassian.com/console/install/5f6e6635-a513-4d38-80db-1d3dbecb05cd?signature=AYABeEOJQfYR3W83%2FG40aDG4rjcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBd6TX7j%2BfeNuKzSA%2BT4dY4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCK6pC0FDeOegsM0ZQIBEIA7nLK6X%2B8HYv4HTwaG33QAn8rLg0bqGkWUStHagcReDbha1gUYr7gIf8F8wlj2KFS2X14kSpBi0eiIfi8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHXEubTzoCVjm25sxVbjJ7jAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMEuoTyJ1JqkQoAc1RAgEQgDtXdW3wA1E3TL%2FmvXVhofkH1m%2BnjimvTmqbY1PbKvoqMsAY3%2BeT4cQWVQ0OkfCquwBGRU8g8r%2FDMSEXjgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAeC1xRqLcn88V44JIfUuNq4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzp%2BqUB4QtfZ5n6iLYCARCAO0LCRrY8RZ%2FEBmzz3xe%2FJpoC%2BMf%2FpLbgknCs46dKN4259hH9om00WkBo9wyn04KjNrSir4sNCEKk4Yh8AgAAAAAMAAAQAAAAAAAAAAAAAAAAAMHy2WLeKji1OD6eo%2FBpiQ7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIxVMjwiDLeYO4LT11RlTGEo6Vp%2BaM49BbQ1v5OuqgnoirARGco3WTEX7yJ2D%2FdAp80ePgrRaLxd93rRcOZ%2BBgYlMk%3D&product=jira)**
+
+To build and deploy your own Forge instance onto an Atlassian Cloud Developer Sandbox (Jira + Confluence), see [`docs/SANDBOX_DEPLOY_RUNBOOK.md`](docs/SANDBOX_DEPLOY_RUNBOOK.md).
 
 ---
 
@@ -58,5 +61,5 @@ To deploy directly onto your own Atlassian Cloud Developer Sandbox (Jira + Confl
 
 ---
 
-## License
-MIT — see [`LICENSE`](LICENSE). Built using synthetic demo plant data (*Apex Precision Drivetrain*, `ST-14`, `APD-7740-Housing`).
+## License & Privacy
+MIT — see [`LICENSE`](LICENSE) and [`PRIVACY.md`](PRIVACY.md). Built using synthetic demo plant data (*Apex Precision Drivetrain*, `ST-14`, `APD-7740-Housing`).
