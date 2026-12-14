@@ -1,0 +1,22 @@
+{
+  "name": "lineguard-forge",
+  "version": "1.0.0",
+  "description": "Evidence-gated 8D manufacturing quality, Confluence SOP drift detection, and append-only lot-release assurance on Atlassian Forge.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "npx forge lint",
+    "preview": "node scripts/local_preview_server.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/cli": "^16.1.0"
+  }
+}

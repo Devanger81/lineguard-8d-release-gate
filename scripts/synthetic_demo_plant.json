@@ -1,0 +1,67 @@
+{
+  "plantName": "Apex Precision Drivetrain — Synthetic Demo Plant",
+  "disclaimer": "100% synthetic manufacturing demonstration dataset. Zero real customer, employer, or personal data.",
+  "confluencesops": {
+    "SOP-402": {
+      "stale": {
+        "found": true,
+        "id": "SOP-402",
+        "title": "Control Plan — Housing Bore Torque & Seal Seating (ST-14)",
+        "version": 4,
+        "lastUpdatedIso": "2026-12-01T14:00:00Z"
+      },
+      "updatedPostD4": {
+        "found": true,
+        "id": "SOP-402",
+        "title": "Control Plan — Housing Bore Torque & Seal Seating (ST-14)",
+        "version": 5,
+        "lastUpdatedIso": "2026-12-10T10:15:00Z"
+      }
+    }
+  },
+  "historicalIssues": [
+    {
+      "issueKey": "MFG-81",
+      "stationId": "ST-14",
+      "partNumber": "APD-7740-Housing",
+      "createdAtIso": "2026-10-18T09:00:00Z",
+      "status": "Closed"
+    },
+    {
+      "issueKey": "MFG-93",
+      "stationId": "ST-14",
+      "partNumber": "APD-7740-Housing",
+      "createdAtIso": "2026-11-22T15:30:00Z",
+      "status": "Closed"
+    },
+    {
+      "issueKey": "MFG-97",
+      "stationId": "ST-22",
+      "partNumber": "APD-9100-Shaft",
+      "createdAtIso": "2026-11-29T11:00:00Z",
+      "status": "Closed"
+    }
+  ],
+  "activeTicketReady": {
+    "issueKey": "MFG-104",
+    "teamLead": "M. Alvarez",
+    "shiftCode": "Shift-B",
+    "partNumber": "APD-7740-Housing",
+    "stationId": "ST-14",
+    "defectDescription": "Seal bore runout exceeding 0.04mm tolerance on spindle pass",
+    "containmentLotRange": "LOT-20261209-B01..B18",
+    "containmentTagRef": "HOLD-TAG-2026-409",
+    "quarantinedQty": 48,
+    "sortedCleanQty": 112,
+    "containmentVerifiedAt": "2026-12-09T20:10:00Z",
+    "rootCauseSummary": "Collet drawbar spring fatigue caused 0.06mm concentricity drift under thermal load",
+    "rootCauseEvidenceRef": "CMM-LAB-8841",
+    "d4RootCauseVerifiedAt": "2026-12-10T08:00:00Z",
+    "permanentActionSummary": "Installed dual-sensor drawbar force interlock + 4,000-cycle preventive gauge check",
+    "changeOrderRef": "ECN-2026-119",
+    "verificationReportRef": "QA-LOT-RUN-50",
+    "verificationSampleSize": 50,
+    "verificationEscapes": 0,
+    "sopPageId": "SOP-402"
+  }
+}

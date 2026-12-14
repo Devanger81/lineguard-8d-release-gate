@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LineGuard 8D Release Gate — Local Interactive Walkthrough</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --border: #dfe1e6;
+      --text: #172b4d;
+      --muted: #44546f;
+      --focus: #0b57d0;
+      --blocked-bg: #ffebe6;
+      --blocked-border: #e34935;
+      --blocked-text: #ae2e24;
+      --review-bg: #fff7d6;
+      --review-border: #d97706;
+      --review-text: #7f5f01;
+      --auth-bg: #dcfff1;
+      --auth-border: #1f845a;
+      --auth-text: #164b35;
+      --btn-primary: #0c66e4;
+      --btn-primary-hover: #0055cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1rem;
+    }
+    main {
+      max-inline-size: 760px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    h2 { font-size: 1.05rem; margin: 0 0 0.5rem 0; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0 0; }
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+    .pill.BLOCKED { background: var(--blocked-bg); color: var(--blocked-text); border-color: var(--blocked-border); }
+    .pill.READY_FOR_REVIEW { background: var(--review-bg); color: var(--review-text); border-color: var(--review-border); }
+    .pill.AUTHORIZED { background: var(--auth-bg); color: var(--auth-text); border-color: var(--auth-border); }
+    .pill.PASS { background: var(--auth-bg); color: var(--auth-text); }
+    .pill.WAITING { background: var(--review-bg); color: var(--review-text); }
+    .banner {
+      border-inline-start: 4px solid var(--blocked-border);
+      background: var(--blocked-bg);
+      color: var(--text);
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+    }
+    .banner.READY_FOR_REVIEW { border-inline-start-color: var(--review-border); background: var(--review-bg); }
+    .banner.AUTHORIZED { border-inline-start-color: var(--auth-border); background: var(--auth-bg); }
+    .banner-title { font-weight: 700; margin-bottom: 0.25rem; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    button {
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid #8590a2;
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #f1f2f4; }
+    button.primary {
+      background: var(--btn-primary);
+      color: #ffffff;
+      border-color: var(--btn-primary);
+    }
+    button.primary:hover:not(:disabled) { background: var(--btn-primary-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, .table-wrapper:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-block-end: 0.9rem;
+    }
+    label { font-weight: 600; font-size: 0.9rem; }
+    .hint { color: var(--muted); font-size: 0.82rem; }
+    input, textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      padding: 0.55rem 0.7rem;
+      min-height: 44px;
+      border: 1px solid #758195;
+      border-radius: 5px;
+      width: 100%;
+    }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: #f7f8f9;
+      z-index: 1;
+      font-weight: 700;
+    }
+    .blocker-item {
+      border: 1px solid var(--blocked-border);
+      background: #fff8f6;
+      border-radius: 6px;
+      padding: 0.7rem 0.85rem;
+      margin-block-end: 0.6rem;
+    }
+    .blocker-item strong { display: block; margin-bottom: 0.2rem; }
+    .status-toast {
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      background: #e9f2ff;
+      border: 1px solid #1d7afc;
+      font-size: 0.9rem;
+    }
+    .status-toast.error {
+      background: var(--blocked-bg);
+      border-color: var(--blocked-border);
+      color: var(--blocked-text);
+    }
+    pre {
+      background: #f7f8f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    @container (width < 520px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 0.4rem 0; }
+      td, tbody th { border-bottom: none; padding: 0.25rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <div class="header-row">
+        <div>
+          <h1>LineGuard 8D Release Gate</h1>
+          <p class="subtitle" id="plant-subtitle">Synthetic Plant Demo — Loading...</p>
+        </div>
+        <div>
+          <span class="pill BLOCKED" id="lot-state-pill">BLOCKED</span>
+          <span class="pill" id="score-pill">Score: 0/100</span>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top: 0.9rem;">
+        <button type="button" class="primary" id="btn-load-demo">1. Load Sample Incident (MFG-104)</button>
+        <button type="button" id="btn-sop-v5">2. Fix SOP Drift (Update SOP-402 to v5)</button>
+        <button type="button" id="btn-sop-v6">Simulate SOP Drift (Bump to v6)</button>
+        <button type="button" id="btn-reset">Reset Blank</button>
+      </div>
+      <div id="toast" role="status" aria-live="polite" style="margin-top: 0.75rem;"></div>
+    </section>
+
+    <section class="banner BLOCKED" id="next-action-banner" aria-live="polite">
+      <div class="banner-title" id="next-action-title">Loading state...</div>
+      <div id="next-action-why"></div>
+      <div id="next-action-where" style="margin-top: 0.35rem; font-weight: 600;"></div>
+    </section>
+
+    <section class="card" id="blockers-card">
+      <h2>What Is Blocking Lot Release</h2>
+      <div id="blockers-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>8D Evidence Checklist (D1–D7)</h2>
+      <div tabindex="0" role="region" aria-labelledby="chk-caption" class="table-wrapper">
+        <table>
+          <caption id="chk-caption" style="text-align:left; padding:0.5rem 0.65rem; font-weight:600;">Upstream DAG-enforced discipline status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">Quality Check</th>
+              <th scope="col">Status</th>
+              <th scope="col">Evidence Reference</th>
+            </tr>
+          </thead>
+          <tbody id="checklist-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Shop-Floor Evidence &amp; Reference Form</h2>
+      <p class="hint">Editing any field after Quality Lead sign-off automatically revokes authorization back to READY FOR REVIEW.</p>
+      <form id="evidence-form" method="POST" action="/api/update">
+        <div class="field">
+          <label for="teamLead">Team Lead (D1)</label>
+          <input id="teamLead" name="teamLead" type="text" autocorrect="off" />
+        </div>
+        <div class="field">
+          <label for="shiftCode">Shift Code (D1)</label>
+          <input id="shiftCode" name="shiftCode" type="text" autocorrect="off" />
+        </div>
+        <div class="field">
+          <label for="partNumber">Part Number (D2)</label>
+          <input id="partNumber" name="partNumber" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="stationId">Work Station ID (D2)</label>
+          <input id="stationId" name="stationId" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="defectDescription">Defect Description (D2)</label>
+          <textarea id="defectDescription" name="defectDescription" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="containmentLotRange">Quarantined Lot Range (D3)</label>
+          <input id="containmentLotRange" name="containmentLotRange" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="containmentTagRef">Physical Hold Tag ID (D3 Required)</label>
+          <input id="containmentTagRef" name="containmentTagRef" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="quarantinedQty">Quarantined Quantity (D3 &gt; 0)</label>
+          <input id="quarantinedQty" name="quarantinedQty" type="text" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="rootCauseEvidenceRef">Root Cause Lab Ref ID (D4 Required)</label>
+          <input id="rootCauseEvidenceRef" name="rootCauseEvidenceRef" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="rootCauseSummary">Root Cause Summary (D4)</label>
+          <textarea id="rootCauseSummary" name="rootCauseSummary" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="changeOrderRef">Engineering Change Order ECN (D5 Required)</label>
+          <input id="changeOrderRef" name="changeOrderRef" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="permanentActionSummary">Permanent Action Summary (D5)</label>
+          <textarea id="permanentActionSummary" name="permanentActionSummary" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="verificationReportRef">Clean Run Report ID (D6 Required)</label>
+          <input id="verificationReportRef" name="verificationReportRef" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="verificationSampleSize">Clean Run Sample Size (D6 &ge; 30)</label>
+          <input id="verificationSampleSize" name="verificationSampleSize" type="text" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="verificationEscapes">Escapes Found During Run (D6 = 0 required)</label>
+          <input id="verificationEscapes" name="verificationEscapes" type="text" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="sopPageId">Confluence Control Plan / SOP ID (D7)</label>
+          <input id="sopPageId" name="sopPageId" type="text" autocorrect="off" spellcheck="false" />
+        </div>
+        <button type="submit" class="primary" id="btn-save-evidence">Save D1–D7 Evidence</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Quality Lead Release Sign-Off (READY FOR REVIEW &rarr; AUTHORIZED)</h2>
+      <p class="hint">Only a named human Quality Lead can authorize shipment — locked to the exact SHA-256 snapshot of evidence + Confluence SOP.</p>
+      <form id="auth-form" method="POST" action="/api/authorize">
+        <div class="field">
+          <label for="authorizedBy">Quality Lead Name</label>
+          <input id="authorizedBy" name="authorizedBy" type="text" value="R. Chen" required />
+        </div>
+        <div class="field">
+          <label for="authNote">Sign-Off Note</label>
+          <input id="authNote" name="authNote" type="text" value="Verified 50-piece clean run + SOP-402 v5" />
+        </div>
+        <button type="submit" class="primary" id="btn-authorize">3. Authorize Lot Release</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="header-row">
+        <h2>Append-Only SHA-256 Audit Ledger</h2>
+        <span class="pill PASS" id="ledger-status-pill">CHAIN VERIFIED</span>
+      </div>
+      <p class="subtitle" id="ledger-tip"></p>
+      <div tabindex="0" role="region" aria-labelledby="ledger-caption" class="table-wrapper" style="margin-top:0.5rem;">
+        <table>
+          <caption id="ledger-caption" style="text-align:left; padding:0.5rem 0.65rem; font-weight:600;">Tamper-evident release history</caption>
+          <thead>
+            <tr>
+              <th scope="col">Entry</th>
+              <th scope="col">Event</th>
+              <th scope="col">Lot State</th>
+              <th scope="col">Summary</th>
+              <th scope="col">SHA-256</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Blast Radius, Rovo / MCP Tools &amp; Closure Certificate</h2>
+      <p class="subtitle" id="repeat-summary"></p>
+      <div class="btn-row" style="margin-top: 0.6rem;">
+        <button type="button" id="btn-rovo-gate">Run Rovo: check-8d-release-gate</button>
+        <button type="button" id="btn-rovo-trace">Run Rovo: trace-station-repeat-defects</button>
+        <button type="button" id="btn-closure">Compile 8D Closure Certificate</button>
+      </div>
+      <pre id="tool-output" style="margin-top: 0.75rem;">Click any Rovo/MCP tool or Closure Certificate button to inspect live deterministic JSON/Markdown output.</pre>
+    </section>
+  </main>
+
+  <script>
+    const FIELDS = [
+      "teamLead", "shiftCode", "partNumber", "stationId", "defectDescription",
+      "containmentLotRange", "containmentTagRef", "quarantinedQty",
+      "rootCauseEvidenceRef", "rootCauseSummary",
+      "changeOrderRef", "permanentActionSummary",
+      "verificationReportRef", "verificationSampleSize", "verificationEscapes",
+      "sopPageId"
+    ];
+
+    function setToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.className = isError ? "status-toast error" : (msg ? "status-toast" : "");
+      el.textContent = msg || "";
+    }
+
+    function renderBundle(b) {
+      const ev = b.evaluation;
+      const r = b.record || {};
+      document.getElementById("plant-subtitle").textContent = `${b.plantName} — Ticket ${b.issueKey}`;
+      const statePill = document.getElementById("lot-state-pill");
+      statePill.className = `pill ${ev.lotState}`;
+      statePill.textContent = ev.lotState.replaceAll("_", " ");
+      document.getElementById("score-pill").textContent = `Score: ${ev.score}/100`;
+
+      const banner = document.getElementById("next-action-banner");
+      banner.className = `banner ${ev.lotState}`;
+      document.getElementById("next-action-title").textContent = `${ev.nextAction.headline}`;
+      document.getElementById("next-action-why").textContent = ev.nextAction.why;
+      document.getElementById("next-action-where").textContent = `Next: ${ev.nextAction.whereToFix}`;
+
+      const blockersList = document.getElementById("blockers-list");
+      blockersList.textContent = "";
+      if (!ev.detailedBlockers.length) {
+        const p = document.createElement("p");
+        p.textContent = ev.lotState === "AUTHORIZED"
+          ? "Zero blockers — Quality Lead signed off and Jira transition is unlocked."
+          : "Zero evidence blockers — ready for Quality Lead sign-off below.";
+        blockersList.appendChild(p);
+      } else {
+        for (const blk of ev.detailedBlockers) {
+          const box = document.createElement("div");
+          box.className = "blocker-item";
+          const title = document.createElement("strong");
+          title.textContent = `${blk.step}: ${blk.whatIsMissing}`;
+          const why = document.createElement("div");
+          why.textContent = `Why it matters: ${blk.whyItMatters}`;
+          const where = document.createElement("div");
+          where.textContent = `Where to fix: ${blk.whereToFix}`;
+          box.append(title, why, where);
+          blockersList.appendChild(box);
+        }
+      }
+
+      const chkBody = document.getElementById("checklist-body");
+      chkBody.textContent = "";
+      for (const d of ev.disciplines) {
+        const tr = document.createElement("tr");
+        const c1 = document.createElement("th");
+        c1.scope = "row";
+        c1.textContent = d.code;
+        const c2 = document.createElement("td");
+        c2.textContent = d.label;
+        const c3 = document.createElement("td");
+        const span = document.createElement("span");
+        span.className = `pill ${d.satisfied ? "PASS" : d.upstreamBlocked ? "WAITING" : "BLOCKED"}`;
+        span.textContent = d.satisfied ? `PASS (${d.score}/${d.weight})` : d.upstreamBlocked ? "WAITING" : "BLOCKED";
+        c3.appendChild(span);
+        const c4 = document.createElement("td");
+        c4.textContent = d.evidenceRef || "None";
+        tr.append(c1, c2, c3, c4);
+        chkBody.appendChild(tr);
+      }
+
+      for (const name of FIELDS) {
+        const el = document.getElementById(name);
+        if (el) el.value = r[name] != null ? String(r[name]) : "";
+      }
+
+      document.getElementById("btn-authorize").disabled = ev.lotState !== "READY_FOR_REVIEW";
+
+      const lpill = document.getElementById("ledger-status-pill");
+      lpill.className = `pill ${b.ledgerVerification.valid ? "PASS" : "BLOCKED"}`;
+      lpill.textContent = b.ledgerVerification.valid ? "CHAIN VERIFIED" : "TAMPER ALERT";
+      document.getElementById("ledger-tip").textContent = `Entries: ${b.ledgerVerification.length} | Tip SHA-256: ${b.ledgerVerification.tipHash}`;
+
+      const lbody = document.getElementById("ledger-body");
+      lbody.textContent = "";
+      for (const entry of [...b.ledger].reverse()) {
+        const tr = document.createElement("tr");
+        const e1 = document.createElement("td"); e1.textContent = `#${entry.index + 1}`;
+        const e2 = document.createElement("td"); e2.textContent = entry.action;
+        const e3 = document.createElement("td"); e3.textContent = entry.lotState;
+        const e4 = document.createElement("td"); e4.textContent = entry.summary;
+        const e5 = document.createElement("td"); e5.textContent = `${String(entry.hash).slice(0, 12)}...`;
+        tr.append(e1, e2, e3, e4, e5);
+        lbody.appendChild(tr);
+      }
+
+      document.getElementById("repeat-summary").textContent = `${b.repeatTrace.severity}: ${b.repeatTrace.summary} (Graph: ${b.lotGraph.nodes.length} nodes, ${b.lotGraph.edges.length} edges)`;
+    }
+
+    async function callApi(url, method = "GET", bodyObj = null) {
+      const opts = { method, headers: {} };
+      if (bodyObj !== null) {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(bodyObj);
+      }
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (!res.ok || data.ok === false) {
+        setToast(data.error || `Request failed (${res.status})`, true);
+      }
+      if (data.evaluation) renderBundle(data);
+      return data;
+    }
+
+    document.getElementById("btn-load-demo").addEventListener("click", async () => {
+      await callApi("/api/load-demo", "POST", { stage: "STALE_SOP" });
+      setToast("Loaded synthetic ST-14 incident (MFG-104) with stale SOP-402 v4 — blocked cleanly.");
+    });
+
+    document.getElementById("btn-sop-v5").addEventListener("click", async () => {
+      await callApi("/api/sop-version", "POST", { version: 5 });
+      setToast("Confluence SOP-402 updated to v5 post-D4 — ready for Quality Lead sign-off.");
+    });
+
+    document.getElementById("btn-sop-v6").addEventListener("click", async () => {
+      await callApi("/api/sop-version", "POST", { version: 6 });
+      setToast("SOP-402 bumped to v6 — snapshot mismatch checked against authorization.");
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", async () => {
+      await callApi("/api/reset", "POST", {});
+      document.getElementById("tool-output").textContent = "Reset to blank ticket MFG-104.";
+      setToast("Reset to blank ticket.");
+    });
+
+    document.getElementById("evidence-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const patch = {};
+      for (const name of FIELDS) {
+        const val = document.getElementById(name).value;
+        if (["quarantinedQty", "verificationSampleSize", "verificationEscapes"].includes(name)) {
+          patch[name] = val === "" ? 0 : Number(val);
+        } else {
+          patch[name] = val;
+        }
+      }
+      const data = await callApi("/api/update", "POST", { patch });
+      setToast(data.revoked
+        ? "Evidence updated after sign-off — release authorization automatically REVOKED to READY FOR REVIEW."
+        : "Saved D1–D7 evidence.");
+    });
+
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = await callApi("/api/authorize", "POST", {
+        authorizedBy: document.getElementById("authorizedBy").value,
+        note: document.getElementById("authNote").value,
+      });
+      if (data.ok !== false) {
+        setToast("Lot release AUTHORIZED and anchored to SHA-256 evidence snapshot.");
+      }
+    });
+
+    document.getElementById("btn-rovo-gate").addEventListener("click", async () => {
+      const data = await callApi("/api/rovo/check-8d-release-gate", "POST", {});
+      document.getElementById("tool-output").textContent = JSON.stringify(data, null, 2);
+    });
+
+    document.getElementById("btn-rovo-trace").addEventListener("click", async () => {
+      const data = await callApi("/api/rovo/trace-station-repeat-defects", "POST", {});
+      document.getElementById("tool-output").textContent = JSON.stringify(data, null, 2);
+    });
+
+    document.getElementById("btn-closure").addEventListener("click", async () => {
+      const data = await callApi("/api/closure-report", "GET");
+      document.getElementById("tool-output").textContent = data.closureMarkdown || JSON.stringify(data, null, 2);
+    });
+
+    callApi("/api/state");
+  </script>
+</body>
+</html>
