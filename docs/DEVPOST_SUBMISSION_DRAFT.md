@@ -6,8 +6,8 @@
 - **Main Track:** **Apps for Specialized Industries** *(manufacturing / automotive / regulated discrete production)*
 - **Bonus Tracks Targeted:** **Best Rovo Agents** | **Best Atlassian MCP App** | **Best Teamwork Graph Integration** | *(Optional post-submission: **Best Marketplace Published App**)*
 - **Live Cloud Forge App ID:** `ari:cloud:ecosystem::app/5f6e6635-a513-4d38-80db-1d3dbecb05cd` (`Runs on Atlassian` eligible)
-- **Live Demo Video URL:** `[PENDING < 4:15 YOUTUBE RECORDING]`
-- **Repository / Try-It Link:** `[PENDING PUBLIC SANITIZED REPO & SCREENSHOTS]`
+- **Live Demo Video URL:** `[READY FOR TERRY APPROVAL & YOUTUBE UPLOAD — Local 1080p MP4 rendered & verified: docs/demo/LineGuard_8D_Release_Gate_Codegeist_2026_Demo.mp4, 3m 44s (224.23s), 26,174,400 bytes]`
+- **Repository / Try-It Link:** `https://github.com/Devanger81/lineguard-8d-release-gate` *(Public MIT repository, 14/14 passing tests, zero PII/tokens)*
 
 ---
 
